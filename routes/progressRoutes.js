@@ -5,18 +5,12 @@ const router = express.Router()
 const protect = require("../middleware/authMiddleware")
 
 const {
-    createChallenge,
-    getChallenges,
-    updateChallenge,
-    deleteChallenge
-} = require("../controllers/challengeController")
+    addProgress,
+    getProgress
+} = require("../controllers/progressController")
 
-router.post("/", protect, createChallenge)
+router.post("/", protect, addProgress)
 
-router.get("/", getChallenges)
-
-router.put("/:id", protect, updateChallenge)
-
-router.delete("/:id", protect, deleteChallenge)
+router.get("/", protect, getProgress)
 
 module.exports = router
